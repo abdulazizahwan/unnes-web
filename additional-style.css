@@ -227,6 +227,10 @@ body.search .kingster-not-found-wrap {
   margin-bottom: 1.5em;
   border-radius: 8px;
 }
+.tablepress th,
+.tablepress td {
+	border-radius: 0 !important;
+}
 .tablepress table {
   width: 100%;
   border-collapse: collapse;
@@ -239,7 +243,7 @@ body.search .kingster-not-found-wrap {
   text-align: left;
   padding: 10px;
   margin: 0;
-  border-bottom: 2px solid #ddd;
+  border-bottom: 1px solid #ddd;
   white-space: nowrap;
 }
 .tablepress tfoot th {
