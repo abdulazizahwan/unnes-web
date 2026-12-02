@@ -15,26 +15,59 @@ jQuery(document).ready(function ($) {        // Initialize Select2 on `.unnes-se
 });
 
 document.addEventListener("DOMContentLoaded", function () {
-    var prompt = document.getElementById("unnes-helpdesk-prompt");
-    var closeButton = document.getElementById(
+    var helpdeskPrompt = document.getElementById(
+        "unnes-helpdesk-prompt"
+    );
+
+    var helpdeskClose = document.getElementById(
         "unnes-helpdesk-prompt-close"
     );
 
-    // Exit early if required elements are not present in the DOM
-    if (!prompt || !closeButton) {
-        return;
+    var whatsappPrompt = document.getElementById(
+        "unnes-whatsapp-prompt"
+    );
+
+    var whatsappClose = document.getElementById(
+        "unnes-whatsapp-prompt-close"
+    );
+
+
+    /* Helpdesk prompt */
+    if (helpdeskPrompt && helpdeskClose) {
+        window.setTimeout(function () {
+            helpdeskPrompt.classList.add("is-visible");
+        }, 1200);
+
+        helpdeskClose.addEventListener(
+            "click",
+            function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+
+                helpdeskPrompt.classList.remove(
+                    "is-visible"
+                );
+            }
+        );
     }
 
-    // Show the helpdesk prompt 1.2 seconds after the page has loaded
-    window.setTimeout(function () {
-        prompt.classList.add("is-visible");
-    }, 1200);
 
-    // Close the helpdesk prompt when the close button is clicked
-    closeButton.addEventListener("click", function (event) {
-        event.preventDefault();
-        event.stopPropagation();
+    /* WhatsApp prompt */
+    if (whatsappPrompt && whatsappClose) {
+        window.setTimeout(function () {
+            whatsappPrompt.classList.add("is-visible");
+        }, 1800);
 
-        prompt.classList.remove("is-visible");
-    });
+        whatsappClose.addEventListener(
+            "click",
+            function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+
+                whatsappPrompt.classList.remove(
+                    "is-visible"
+                );
+            }
+        );
+    }
 });

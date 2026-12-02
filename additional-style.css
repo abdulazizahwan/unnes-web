@@ -1527,26 +1527,26 @@ html body #unnes-helpdesk-prompt-close:focus-visible {
 }
 
 /* =========================================================
-   UNNES WHATSAPP FAB
+   UNNES WHATSAPP ADMISSION FAB
    ========================================================= */
 
 html body #unnes-whatsapp-fab {
   position: fixed !important;
 
-  /*
-   * Helpdesk:
-   * bottom 87px
-   * height 45px
-   * gap 12px
-   *
-   * WhatsApp:
-   * 87 + 45 + 12 = 144px
-   */
   top: auto !important;
   right: 30px !important;
+
+  /*
+   * Helpdesk = bottom 87px
+   * Helpdesk height = 45px
+   * Gap = 12px
+   *
+   * 87 + 45 + 12 = 144px
+   */
   bottom: calc(
     144px + env(safe-area-inset-bottom, 0px)
   ) !important;
+
   left: auto !important;
 
   width: 45px !important;
@@ -1592,25 +1592,19 @@ html body #unnes-whatsapp-fab {
     box-shadow 200ms ease;
 }
 
-
-/* WhatsApp icon */
-
 html body #unnes-whatsapp-fab svg {
   display: block !important;
 
   width: 25px !important;
   height: 25px !important;
 
-  padding: 0 !important;
   margin: 0 !important;
+  padding: 0 !important;
 
   color: #ffffff !important;
 
   pointer-events: none !important;
 }
-
-
-/* Hover */
 
 @media (hover: hover) and (pointer: fine) {
   html body #unnes-whatsapp-fab:hover {
@@ -1624,14 +1618,6 @@ html body #unnes-whatsapp-fab svg {
   }
 }
 
-
-/* Keyboard accessibility */
-
-html body #unnes-whatsapp-fab:focus {
-  color: #ffffff !important;
-  text-decoration: none !important;
-}
-
 html body #unnes-whatsapp-fab:focus-visible {
   outline: 3px solid #ffcc00 !important;
   outline-offset: 5px !important;
@@ -1639,39 +1625,224 @@ html body #unnes-whatsapp-fab:focus-visible {
 
 
 /* =========================================================
-   MOBILE
+   WHATSAPP ADMISSION PROMPT
+   ========================================================= */
+
+html body #unnes-whatsapp-prompt {
+  position: fixed !important;
+
+  top: auto !important;
+
+  /*
+   * FAB:
+   * right 30 + width 45 + gap 12
+   * = 87px
+   */
+  right: 87px !important;
+
+  /*
+   * Sama dengan FAB WhatsApp supaya sejajar.
+   */
+  bottom: calc(
+    144px + env(safe-area-inset-bottom, 0px)
+  ) !important;
+
+  left: auto !important;
+
+  width: max-content !important;
+  max-width: min(
+    380px,
+    calc(100vw - 120px)
+  ) !important;
+
+  min-width: 0 !important;
+  min-height: 45px !important;
+  height: auto !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+
+  gap: 10px !important;
+
+  box-sizing: border-box !important;
+
+  padding: 0 7px 0 16px !important;
+  margin: 0 !important;
+
+  background: #25d366 !important;
+  color: #ffffff !important;
+
+  border: 0 !important;
+  border-radius: 999px !important;
+
+  font-family: inherit !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  line-height: 1.3 !important;
+
+  box-shadow:
+    0 10px 28px rgba(15, 25, 45, 0.28) !important;
+
+  z-index: 999998 !important;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform:
+    translateX(12px)
+    scale(0.98) !important;
+
+  transform-origin: right center !important;
+
+  transition:
+    opacity 250ms ease,
+    visibility 250ms ease,
+    transform 250ms ease;
+}
+
+html body #unnes-whatsapp-prompt.is-visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+
+  transform:
+    translateX(0)
+    scale(1) !important;
+}
+
+
+/* Green indicator */
+
+html body
+#unnes-whatsapp-prompt
+.unnes-whatsapp-status {
+  display: block !important;
+  flex: 0 0 auto !important;
+
+  width: 9px !important;
+  height: 9px !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  background: #ffffff !important;
+
+  border-radius: 50% !important;
+
+  opacity: 0.9;
+}
+
+
+/* Prompt text */
+
+html body
+#unnes-whatsapp-prompt
+.unnes-whatsapp-prompt-link {
+  display: block !important;
+  flex: 1 1 auto !important;
+
+  min-width: 0 !important;
+
+  padding: 12px 0 !important;
+  margin: 0 !important;
+
+  background: transparent !important;
+  color: #ffffff !important;
+
+  font: inherit !important;
+
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+
+
+/* Close button */
+
+html body #unnes-whatsapp-prompt-close {
+  all: unset !important;
+
+  flex: 0 0 29px !important;
+
+  width: 29px !important;
+  height: 29px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  box-sizing: border-box !important;
+
+  color: rgba(255, 255, 255, 0.75) !important;
+
+  border-radius: 50% !important;
+
+  font-family: Arial, sans-serif !important;
+  font-size: 25px !important;
+  line-height: 1 !important;
+
+  cursor: pointer !important;
+}
+
+html body #unnes-whatsapp-prompt-close:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+
+/* =========================================================
+   WHATSAPP MOBILE
    ========================================================= */
 
 @media screen and (max-width: 767px) {
+
   html body #unnes-whatsapp-fab {
-    /*
-     * Karena Helpdesk Anda sekarang tetap:
-     * right: 30px
-     * bottom: 87px
-     * size: 45px
-     *
-     * WhatsApp tetap 12px di atasnya.
-     */
-    top: auto !important;
     right: 30px !important;
+
     bottom: calc(
       144px + env(safe-area-inset-bottom, 0px)
     ) !important;
-    left: auto !important;
 
     width: 45px !important;
-    min-width: 45px !important;
-    max-width: 45px !important;
-
     height: 45px !important;
-    min-height: 45px !important;
-    max-height: 45px !important;
+  }
 
-    transform: none !important;
+  html body #unnes-whatsapp-prompt {
+    right: 87px !important;
+
+    bottom: calc(
+      144px + env(safe-area-inset-bottom, 0px)
+    ) !important;
+
+    max-width: calc(100vw - 102px) !important;
+
+    min-height: 45px !important;
+
+    padding: 0 7px 0 14px !important;
+
+    gap: 8px !important;
+
+    font-size: 13px !important;
   }
 
   html body #unnes-whatsapp-fab svg {
     width: 24px !important;
     height: 24px !important;
+  }
+
+  html body
+  #unnes-whatsapp-prompt
+  .unnes-whatsapp-prompt-link {
+    padding: 12px 0 !important;
+  }
+
+  html body #unnes-whatsapp-prompt-close {
+    flex-basis: 27px !important;
+
+    width: 27px !important;
+    height: 27px !important;
+
+    font-size: 23px !important;
   }
 }
